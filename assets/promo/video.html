@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Profesör — tanıtım</title>
+<style>
+  :root{
+    --bg:#05080c;
+    --panel:#0b1219;
+    --ink:#eef5fa;
+    --muted:#9db1c2;
+    --cyan:#2ae4f7;
+    --emerald:#31e39a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#000;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg);}
+
+  /* backdrop */
+  .bg{position:absolute;inset:0;background:
+      radial-gradient(1200px 700px at 18% 8%, rgba(42,228,247,.17), transparent 60%),
+      radial-gradient(1100px 800px at 92% 96%, rgba(49,227,154,.15), transparent 60%),
+      radial-gradient(900px 900px at 50% 50%, rgba(10,20,29,.92), #05080c 70%);}
+  .aur{position:absolute;border-radius:50%;filter:blur(34px);pointer-events:none;will-change:transform;}
+  .aur.a1{width:1500px;height:1500px;left:-380px;top:-460px;
+      background:radial-gradient(closest-side, rgba(42,228,247,.22), rgba(42,228,247,0) 70%);}
+  .aur.a2{width:1500px;height:1500px;right:-420px;bottom:-520px;
+      background:radial-gradient(closest-side, rgba(49,227,154,.20), rgba(49,227,154,0) 70%);}
+  .grid{position:absolute;inset:0;background-image:
+      linear-gradient(to right, rgba(150,195,220,.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(150,195,220,.07) 1px, transparent 1px);
+      background-size:96px 96px;mask-image:radial-gradient(ellipse at center, #000 30%, transparent 78%);}
+  .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.55) 100%);pointer-events:none;}
+  .sweep{position:absolute;left:-40%;top:0;width:40%;height:100%;
+      background:linear-gradient(100deg, transparent, rgba(90,228,246,.10), transparent);
+      transform:skewX(-12deg);pointer-events:none;}
+
+  /* scenes */
+  .scene{position:absolute;inset:0;opacity:0;}
+
+  /* screenshots */
+  .shot{position:absolute;inset:0;opacity:0;will-change:opacity,transform;}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+      transform-origin:50% 45%;will-change:transform;}
+  .shot .tint{position:absolute;inset:0;background:
+      radial-gradient(1000px 560px at 84% 6%, rgba(42,228,247,.11), transparent 62%),
+      radial-gradient(1000px 640px at 6% 94%, rgba(49,227,154,.09), transparent 62%),
+      linear-gradient(180deg, rgba(5,8,12,.10), rgba(5,8,12,.02) 40%, rgba(5,8,12,.42));}
+  .shot .scrim{position:absolute;inset:0;background:
+      linear-gradient(0deg, rgba(5,8,12,.95) 0%, rgba(5,8,12,.84) 16%, rgba(5,8,12,.28) 38%, transparent 58%);}
+
+  /* captions */
+  .caption{position:absolute;left:128px;bottom:118px;max-width:1080px;opacity:0;will-change:opacity,transform;}
+  .eyebrow{display:flex;align-items:center;gap:14px;font-size:17px;letter-spacing:.34em;
+      color:#62eefc;text-transform:uppercase;font-weight:600;margin-bottom:18px;}
+  .eyebrow::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--emerald));border-radius:2px;
+      box-shadow:0 0 12px rgba(42,228,247,.55);}
+  .caption h2{font-size:58px;line-height:1.08;font-weight:650;letter-spacing:-.015em;}
+  .caption h2 em,.typ .line em{font-style:normal;
+      background:linear-gradient(92deg,#6decff 0%,#57f0b3 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 0 22px rgba(60,230,200,.22));}
+  .caption p{margin-top:16px;font-size:27px;line-height:1.4;color:var(--muted);font-weight:400;}
+
+  /* shield chips */
+  .chips{position:absolute;left:128px;bottom:330px;display:flex;gap:16px;opacity:0;}
+  .chip{display:flex;align-items:center;gap:12px;padding:14px 22px;border-radius:999px;
+      border:1px solid rgba(70,230,246,.42);background:rgba(9,22,30,.78);
+      box-shadow:0 0 28px rgba(42,228,247,.14), inset 0 1px 0 rgba(255,255,255,.06);
+      backdrop-filter:blur(6px);font-size:19px;color:#dcf6ff;opacity:0;transform:translateY(14px);}
+  .chip svg{width:20px;height:20px;flex:none;filter:drop-shadow(0 0 6px rgba(49,227,154,.35));}
+
+  /* scene 1 */
+  .typ{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;}
+  .typ .line{font-size:76px;font-weight:650;letter-spacing:-.02em;color:#eef5fa;opacity:0;will-change:opacity,transform,filter;text-align:center;}
+  .typ .line .dim{color:#5f7284;}
+  .glow{position:absolute;width:1100px;height:420px;border-radius:50%;
+      background:radial-gradient(closest-side, rgba(42,228,247,.22), rgba(42,228,247,0) 72%);
+      filter:blur(10px);top:300px;left:50%;transform:translateX(-50%);opacity:0;}
+
+  .brandReveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;}
+  .medallion{width:132px;height:132px;border-radius:34px;display:grid;place-items:center;position:relative;
+      background:linear-gradient(150deg, rgba(42,228,247,.34), rgba(49,227,154,.24) 60%, rgba(10,20,29,.6));
+      border:1px solid rgba(150,240,252,.5);
+      box-shadow:0 0 0 10px rgba(42,228,247,.08), 0 0 70px rgba(42,228,247,.22), 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16);}
+  .medallion span{font-size:70px;font-weight:600;letter-spacing:-.02em;
+      background:linear-gradient(180deg,#ffffff,#a6eaf7);-webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 0 18px rgba(110,240,210,.4));}
+  .brandName{font-size:66px;font-weight:650;letter-spacing:-.02em;}
+  .brandSub{font-size:18px;letter-spacing:.34em;color:#9fc0d2;text-transform:uppercase;}
+
+  /* scene 5 */
+  .endcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .endcard .medallion{width:118px;height:118px;border-radius:30px;margin-bottom:34px;}
+  .endcard .medallion span{font-size:62px;}
+  .endTitle{font-size:64px;font-weight:650;letter-spacing:-.02em;line-height:1.14;text-align:center;opacity:0;}
+  .endTitle em{font-style:normal;
+      background:linear-gradient(92deg,#6decff 0%,#57f0b3 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 0 24px rgba(60,230,200,.24));}
+  .endEn{font-size:22px;letter-spacing:.16em;color:#8ba2b6;text-transform:uppercase;margin-top:26px;opacity:0;}
+  .endChips{display:flex;gap:14px;margin-top:46px;opacity:0;}
+  .endChips .chip{opacity:1;transform:none;font-size:17px;}
+  .endLine{width:180px;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--emerald),transparent);
+      box-shadow:0 0 16px rgba(60,232,205,.5);margin-top:38px;opacity:0;transform:scaleX(.2);}
+
+  /* progress */
+  .progress{position:absolute;left:0;bottom:0;height:4px;width:0;
+      background:linear-gradient(90deg, rgba(42,228,247,.95), rgba(49,227,154,.95));
+      box-shadow:0 0 22px rgba(42,228,247,.7);}
+  .stamp{position:absolute;right:128px;bottom:104px;font-size:15px;letter-spacing:.28em;
+      color:rgba(160,180,196,.55);text-transform:uppercase;opacity:0;}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg"></div>
+  <div class="aur a1" id="aur1"></div>
+  <div class="aur a2" id="aur2"></div>
+  <div class="grid"></div>
+  <div class="sweep" id="sweep"></div>
+
+  <!-- SCENE 1 : kinetic typography -->
+  <section class="scene" id="scene1">
+    <div class="glow" id="glow1"></div>
+    <div class="typ">
+      <div class="line" id="l1">Dağınık <em>saha verisi</em>.</div>
+      <div class="line" id="l2">Kaybolan <em>kurumsal bilgi</em>.</div>
+      <div class="line" id="l3">Kaçırılan <em>fırsatlar</em>.</div>
+    </div>
+    <div class="brandReveal" id="brand1">
+      <div class="medallion"><span>P</span></div>
+      <div class="brandName">Profesör</div>
+      <div class="brandSub">Kurumsal hafıza ve süreç yönetimi</div>
+    </div>
+  </section>
+
+  <!-- SCENE 2 : production -->
+  <section class="scene" id="scene2">
+    <div class="shot" data-shot="workorders"><img src="s2-workorders.png" alt=""><div class="tint"></div><div class="scrim"></div></div>
+    <div class="shot" data-shot="karne"><img src="s2-karne.png" alt=""><div class="tint"></div><div class="scrim"></div></div>
+    <div class="shot" data-shot="ideas"><img src="s2-ideas.png" alt=""><div class="tint"></div><div class="scrim"></div></div>
+    <div class="caption" data-cap="workorders">
+      <div class="eyebrow">Üretim</div>
+      <h2>Gerçek zamanlı <em>izlenebilirlik</em></h2>
+      <p>Tekliften iş emrine, birim rotasından SAS'a; her adım kayıt altında.</p>
+    </div>
+    <div class="caption" data-cap="karne">
+      <div class="eyebrow">Kalite kapısı</div>
+      <h2>Seri bazında <em>kalite ve karantina</em></h2>
+      <p>Her ürün için yaşam döngüsü, ölçüm ve uygunsuzluk geçmişi.</p>
+    </div>
+    <div class="caption" data-cap="ideas">
+      <div class="eyebrow">İyileştirme</div>
+      <h2>Fikirler doğrudan <em>iş akışına</em></h2>
+      <p>Saha fikirleri sahiplenilir, önceliklendirilir ve kapanana kadar izlenir.</p>
+    </div>
+  </section>
+
+  <!-- SCENE 3 : assistant & memory -->
+  <section class="scene" id="scene3">
+    <div class="shot" data-shot="chat"><img src="s3-chat.png" alt=""><div class="tint"></div><div class="scrim"></div></div>
+    <div class="shot" data-shot="station"><img src="s3-station.png" alt=""><div class="tint"></div><div class="scrim"></div></div>
+    <div class="shot" data-shot="isg"><img src="s3-isg.png" alt=""><div class="tint"></div><div class="scrim"></div></div>
+    <div class="caption" data-cap="chat">
+      <div class="eyebrow">Asistan</div>
+      <h2>Kurumsal hafızadan <em>yanıt</em></h2>
+      <p>Soru; ilgili prosedür, geçmiş kayıt ve kapanış dersleriyle eşleşir.</p>
+    </div>
+    <div class="caption" data-cap="station">
+      <div class="eyebrow">İş istasyonu</div>
+      <h2>Görev, eğitim ve <em>mikro atama</em></h2>
+      <p>Her çalışan ne yapacağını ve hangi eğitimi alacağını tek ekranda görür.</p>
+    </div>
+    <div class="caption" data-cap="isg">
+      <div class="eyebrow">İş sağlığı ve güvenliği</div>
+      <h2><em>Ramak kala</em>, otomatik risk</h2>
+      <p>Tehlike bildirimi otomatik skorlanır; matris ve kapanış takibi aynı panelde.</p>
+    </div>
+  </section>
+
+  <!-- SCENE 4 : tenders + on-prem -->
+  <section class="scene" id="scene4">
+    <div class="shot" data-shot="tenders"><img src="s4-tenders.png" alt=""><div class="tint"></div><div class="scrim"></div></div>
+    <div class="shot" data-shot="health"><img src="s4-health.png" alt=""><div class="tint"></div><div class="scrim"></div></div>
+    <div class="chips" id="shieldChips">
+      <div class="chip" data-chip="0"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.4-3 8.4-7 10-4-1.6-7-5.6-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>100% yerel ağ</div>
+      <div class="chip" data-chip="1"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Sıfır dışa veri sızıntısı</div>
+      <div class="chip" data-chip="2"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>Otomatik yedekler</div>
+    </div>
+    <div class="caption" data-cap="tenders">
+      <div class="eyebrow">İhale tarayıcı</div>
+      <h2>Fırsatlar, <em>uygunluk analiziyle</em></h2>
+      <p>Açık ihale kaynakları tek listede; her ilan için uygunluk değerlendirmesi.</p>
+    </div>
+    <div class="caption" data-cap="health">
+      <div class="eyebrow">Yerel ve güvenli</div>
+      <h2>Otomatik yedek, <em>sıfır dışa sızıntı</em></h2>
+      <p>Sunucu, veritabanı ve yedek durumu tek bakışta; doğrulanmış arşivler.</p>
+    </div>
+  </section>
+
+  <!-- SCENE 5 : end card -->
+  <section class="scene" id="scene5">
+    <div class="endcard">
+      <div class="medallion"><span>P</span></div>
+      <div class="endTitle" id="endTitle">Açık kaynaklı<br>endüstriyel zeka <em>ve operasyon çekirdeği.</em></div>
+      <div class="endEn" id="endEn">Open-Source Industrial Intelligence &amp; Operations Core</div>
+      <div class="endChips" id="endChips">
+        <div class="chip">MIT Lisansı</div>
+        <div class="chip">Kurumsal hafıza</div>
+        <div class="chip">Saha odaklı</div>
+      </div>
+      <div class="endLine" id="endLine"></div>
+    </div>
+  </section>
+
+  <div class="vignette"></div>
+  <div class="progress" id="progress"></div>
+  <div class="stamp" id="stamp">Profesör · 2026</div>
+</div>
+
+<script>
+const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+const smooth = (a,b,t)=>{ const x=clamp((t-a)/(b-a),0,1); return x*x*(3-2*x); };
+const lerp = (a,b,p)=>a+(b-a)*p;
+
+const SHOTS = [
+  // scene 2
+  {key:'workorders', scene:2, start:12.0, end:16.4},
+  // karne is a full-height modal: keep the header inside the frame
+  {key:'karne',      scene:2, start:16.4, end:21.2, z0:1.0, z1:1.0, pdx:0, pdy:0},
+  {key:'ideas',      scene:2, start:21.2, end:26.0},
+  // scene 3
+  {key:'chat',       scene:3, start:26.0, end:30.6},
+  {key:'station',    scene:3, start:30.6, end:34.8},
+  {key:'isg',        scene:3, start:34.8, end:40.0},
+  // scene 4
+  {key:'tenders',    scene:4, start:40.0, end:45.0},
+  {key:'health',     scene:4, start:45.0, end:50.0},
+];
+
+const CAPS = {
+  workorders:{start:12.4, end:16.0},
+  karne:{start:16.8, end:20.8},
+  ideas:{start:21.6, end:25.6},
+  chat:{start:26.4, end:30.2},
+  station:{start:31.0, end:34.4},
+  isg:{start:35.2, end:39.6},
+  tenders:{start:40.4, end:44.6},
+  health:{start:45.4, end:49.6},
+};
+
+const capEls = {};
+document.querySelectorAll('[data-cap]').forEach(el=>capEls[el.dataset.cap]=el);
+const shotEls = {};
+document.querySelectorAll('[data-shot]').forEach(el=>shotEls[el.dataset.shot]=el);
+
+function renderFrame(t){
+  // slow drifting colour halos
+  const aur1 = document.getElementById('aur1');
+  const aur2 = document.getElementById('aur2');
+  aur1.style.transform = `translate(${(Math.sin(t/9)*60).toFixed(1)}px, ${(Math.cos(t/11)*40).toFixed(1)}px)`;
+  aur2.style.transform = `translate(${(Math.cos(t/13)*70).toFixed(1)}px, ${(Math.sin(t/10)*46).toFixed(1)}px)`;
+
+  // scene visibility envelopes
+  const s1 = smooth(0.0,0.35,t) * (1 - smooth(11.3,11.9,t));
+  const s2 = smooth(11.9,12.5,t) * (1 - smooth(25.6,26.0,t));
+  const s3 = smooth(25.9,26.5,t) * (1 - smooth(39.6,40.0,t));
+  const s4 = smooth(39.9,40.5,t) * (1 - smooth(49.6,50.0,t));
+  const s5 = smooth(50.0,50.7,t);
+  document.getElementById('scene1').style.opacity = s1;
+  document.getElementById('scene2').style.opacity = s2;
+  document.getElementById('scene3').style.opacity = s3;
+  document.getElementById('scene4').style.opacity = s4;
+  document.getElementById('scene5').style.opacity = s5;
+
+  // scene 1 kinetic lines
+  const lines = [['l1',0.7],['l2',2.9],['l3',5.1]];
+  const fadeBase = 1 - smooth(7.2,7.9,t);
+  lines.forEach(([id,at])=>{
+    const el = document.getElementById(id);
+    const e = smooth(at, at+0.9, t);
+    el.style.opacity = (e * fadeBase).toFixed(3);
+    el.style.transform = `translateY(${((1-e)*46).toFixed(1)}px)`;
+    el.style.filter = `blur(${((1-e)*10).toFixed(1)}px)`;
+  });
+  const glow = document.getElementById('glow1');
+  const g = smooth(0.4,2.2,t) * (1 - smooth(7.2,8.2,t));
+  glow.style.opacity = (g*1).toFixed(3);
+
+  const bP = smooth(7.9,8.7,t);
+  const brand = document.getElementById('brand1');
+  brand.style.opacity = (bP * (1 - smooth(10.9,11.5,t))).toFixed(3);
+  brand.style.transform = `translateY(${((1-bP)*24).toFixed(1)}px)`;
+
+  // screenshots + captions
+  SHOTS.forEach(s=>{
+    const el = shotEls[s.key];
+    const inP = smooth(s.start, s.start+0.7, t);
+    const outP = smooth(s.end-0.7, s.end, t);
+    const op = Math.min(inP, 1-outP);
+    el.style.opacity = op.toFixed(3);
+    const img = el.querySelector('img');
+    const p = clamp((t - s.start)/(s.end - s.start), 0, 1);
+    const dir = s.pdx === 0 ? 0 : (s.key==='workorders'||s.key==='chat'||s.key==='tenders' ? 1 : -1);
+    const z0 = s.z0 ?? 1.035, z1 = s.z1 ?? 1.09;
+    const pdx = s.pdx ?? 16, pdy = s.pdy ?? -10;
+    img.style.transform =
+      `scale(${(z0 + (z1-z0)*p).toFixed(4)}) translate(${(dir*(p-0.5)*pdx).toFixed(2)}px, ${((p-0.5)*pdy).toFixed(2)}px)`;
+
+    const cap = capEls[s.key];
+    const cIn = smooth(s.start+0.35, s.start+1.05, t);
+    const cOut = smooth(s.end-0.55, s.end, t);
+    const cop = Math.min(cIn, 1-cOut);
+    cap.style.opacity = cop.toFixed(3);
+    cap.style.transform = `translateY(${((1-cIn)*26 - cOut*10).toFixed(1)}px)`;
+  });
+
+  // shield chips (scene 4 health)
+  const chipsWrap = document.getElementById('shieldChips');
+  const chipIn = smooth(45.3,45.8,t) * (1 - smooth(49.4,49.8,t));
+  chipsWrap.style.opacity = chipIn.toFixed(3);
+  document.querySelectorAll('[data-chip]').forEach((el,i)=>{
+    const e = smooth(45.3+i*0.22, 45.9+i*0.22, t);
+    el.style.opacity = (e*chipIn).toFixed(3);
+    el.style.transform = `translateY(${((1-e)*14).toFixed(1)}px)`;
+  });
+
+  // end card
+  const endIn = smooth(50.4,51.2,t);
+  const card = document.querySelector('#scene5 .medallion');
+  if(card){
+    card.style.opacity = endIn.toFixed(3);
+    card.style.transform = `translateY(${((1-endIn)*18).toFixed(1)}px) scale(${(0.94+0.06*endIn).toFixed(3)})`;
+  }
+  const title = document.getElementById('endTitle');
+  const tIn = smooth(51.1,52.1,t);
+  title.style.opacity = tIn.toFixed(3);
+  title.style.transform = `translateY(${((1-tIn)*22).toFixed(1)}px)`;
+  const en = document.getElementById('endEn');
+  const eIn = smooth(52.4,53.4,t);
+  en.style.opacity = eIn.toFixed(3);
+  en.style.transform = `translateY(${((1-eIn)*16).toFixed(1)}px)`;
+  const chips = document.getElementById('endChips');
+  const chIn = smooth(53.2,54.2,t);
+  chips.style.opacity = chIn.toFixed(3);
+  chips.style.transform = `translateY(${((1-chIn)*16).toFixed(1)}px)`;
+  const line = document.getElementById('endLine');
+  const lIn = smooth(53.9,54.7,t);
+  line.style.opacity = lIn.toFixed(3);
+  line.style.transform = `scaleX(${lerp(0.2,1,lIn).toFixed(3)})`;
+
+  // progress + stamp + sweep
+  document.getElementById('progress').style.width = (clamp(t/60,0,1)*1920).toFixed(1)+'px';
+  const stamp = document.getElementById('stamp');
+  stamp.style.opacity = (smooth(54.6,55.4,t)*0.9).toFixed(3);
+  const sweep = document.getElementById('sweep');
+  sweep.style.transform = `translateX(${((t/60)*2400).toFixed(0)}px) skewX(-12deg)`;
+}
+window.renderFrame = renderFrame;
+window.__ready = false;
+
+const imgs = Array.from(document.images);
+Promise.all(imgs.map(img=>img.decode ? img.decode().catch(()=>{}) : Promise.resolve()))
+  .then(()=>{ window.__ready = true; renderFrame(0); });
+
+if (new URLSearchParams(location.search).get('play')) {
+  const t0 = performance.now();
+  const tick = ()=>{
+    const t = (performance.now()-t0)/1000;
+    renderFrame(Math.min(t,60));
+    if (t < 60) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+# Secrets and owner credentials
+.env
+.env.*
+!.env.example
+admin-password.txt
+admin.json
+profesor-ai.json
+profesor-sam.json
+*.tmp
+
+# Local database and generated backups
+*.db
+*.db-wal
+*.db-shm
+profesor.db
+profesor.db-wal
+profesor.db-shm
+backups/
+uploads/
+
+# Machine-specific launcher output
+lan.js
+server.log
+*.log
+
+# macOS / Python
+.DS_Store
+__pycache__/
+*.pyc
+
+# Design source renders (served copies live in assets/ and icons/)
+vibe_images/
+
+
+# Python virtualenv
+.venv/
+venv/
+
+# Local demo output
+seed-*.db
+
+# Promo video is distributed via GitHub Releases, not the repository
+assets/promo/*.mp4

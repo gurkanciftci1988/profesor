@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Profesör — LinkedIn tanıtım</title>
+<style>
+  :root{
+    --bg:#05080c;
+    --ink:#eef5fa;
+    --muted:#9db1c2;
+    --cyan:#2ae4f7;
+    --emerald:#31e39a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;overflow:hidden;background:#000;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  #stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg);}
+
+  /* backdrop */
+  .bg{position:absolute;inset:0;background:
+      radial-gradient(900px 700px at 16% 4%, rgba(42,228,247,.20), transparent 62%),
+      radial-gradient(900px 800px at 92% 98%, rgba(49,227,154,.18), transparent 62%),
+      radial-gradient(800px 900px at 50% 50%, rgba(10,20,29,.94), #05080c 72%);}
+  .aur{position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none;will-change:transform;}
+  .aur.a1{width:1100px;height:1100px;left:-380px;top:-360px;
+      background:radial-gradient(closest-side, rgba(42,228,247,.24), rgba(42,228,247,0) 70%);}
+  .aur.a2{width:1100px;height:1100px;right:-420px;bottom:-460px;
+      background:radial-gradient(closest-side, rgba(49,227,154,.22), rgba(49,227,154,0) 70%);}
+  .grid{position:absolute;inset:0;background-image:
+      linear-gradient(to right, rgba(150,195,220,.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(150,195,220,.07) 1px, transparent 1px);
+      background-size:84px 84px;mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%);}
+  .sweep{position:absolute;left:-60%;top:0;width:55%;height:100%;
+      background:linear-gradient(100deg, transparent, rgba(90,228,246,.07), transparent);
+      transform:skewX(-12deg);pointer-events:none;}
+  .vignette{position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.5) 100%);}
+
+  .scene{position:absolute;inset:0;opacity:0;}
+
+  /* hook */
+  .typ{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+      align-items:center;gap:20px;padding:0 60px;text-align:center;}
+  .typ .line{font-size:60px;line-height:1.22;font-weight:650;letter-spacing:-.02em;
+      opacity:0;will-change:opacity,transform,filter;}
+  .typ .line em,.caption h2 em,.endTitle em{font-style:normal;
+      background:linear-gradient(92deg,#6decff 0%,#57f0b3 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 0 22px rgba(60,230,200,.22));}
+  .glow{position:absolute;width:820px;height:420px;border-radius:50%;top:440px;left:50%;
+      transform:translateX(-50%);opacity:0;filter:blur(12px);
+      background:radial-gradient(closest-side, rgba(42,228,247,.24), rgba(42,228,247,0) 72%);}
+
+  /* brand */
+  .medallion{width:124px;height:124px;border-radius:32px;display:grid;place-items:center;position:relative;
+      background:linear-gradient(150deg, rgba(42,228,247,.34), rgba(49,227,154,.24) 60%, rgba(10,20,29,.6));
+      border:1px solid rgba(150,240,252,.5);
+      box-shadow:0 0 0 10px rgba(42,228,247,.08), 0 0 70px rgba(42,228,247,.22), 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16);}
+  .medallion span{font-size:66px;font-weight:600;letter-spacing:-.02em;
+      background:linear-gradient(180deg,#ffffff,#a6eaf7);-webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 0 18px rgba(110,240,210,.4));}
+  .brandReveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;gap:24px;opacity:0;}
+  .brandName{font-size:56px;font-weight:650;letter-spacing:-.02em;}
+  .brandSub{font-size:15px;letter-spacing:.3em;color:#9fc0d2;text-transform:uppercase;}
+
+  /* app screens */
+  .appui{position:absolute;inset:0;opacity:0;}
+
+  .plates{position:absolute;left:0;top:0;width:1080px;height:1010px;overflow:hidden;}
+  .plate{position:absolute;inset:0;background-repeat:no-repeat;background-color:#070c11;
+      background-size:1920px 1080px;transform-origin:50% 55%;will-change:opacity,transform;opacity:0;}
+  .fadeR{position:absolute;inset:0;pointer-events:none;will-change:opacity;
+      background:linear-gradient(90deg, rgba(5,8,12,.55) 0%, rgba(5,8,12,0) 9%,
+                                 rgba(5,8,12,0) 80%, rgba(5,8,12,.94) 100%);}
+  .scrim{position:absolute;inset:0;pointer-events:none;background:
+      linear-gradient(180deg, rgba(5,8,12,.985) 0%, rgba(5,8,12,.97) 7%, rgba(5,8,12,.86) 10%, rgba(5,8,12,0) 14.5%),
+      linear-gradient(180deg, rgba(5,8,12,0) 47%, rgba(5,8,12,.35) 55%, rgba(5,8,12,.75) 64%,
+                                 rgba(5,8,12,.96) 72%, #05080c 80%);}
+
+  .topbar{position:absolute;left:44px;right:44px;top:80px;height:44px;
+      display:flex;align-items:center;justify-content:space-between;}
+  .brandMini{display:flex;align-items:center;gap:11px;padding:5px 16px 5px 6px;border-radius:99px;
+      background:rgba(7,13,19,.62);border:1px solid rgba(150,200,225,.14);}
+  .brandMini .mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+      background:linear-gradient(150deg, rgba(42,228,247,.34), rgba(49,227,154,.22) 60%, rgba(10,20,29,.6));
+      border:1px solid rgba(150,240,252,.45);}
+  .brandMini .mark span{font-size:17px;font-weight:600;
+      background:linear-gradient(180deg,#fff,#a6eaf7);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .brandMini .nm{font-size:18px;font-weight:600;color:#e8f3fa;letter-spacing:-.01em;}
+  .dots{display:flex;align-items:center;gap:7px;padding:10px 15px;border-radius:99px;
+      background:rgba(7,13,19,.62);border:1px solid rgba(150,200,225,.14);}
+  .dot{width:7px;height:7px;border-radius:99px;background:rgba(160,190,210,.26);}
+
+  /* captions */
+  .caption{position:absolute;left:56px;top:940px;width:968px;opacity:0;will-change:opacity,transform;}
+  .eyebrow{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.3em;
+      color:#62eefc;text-transform:uppercase;font-weight:600;margin-bottom:12px;}
+  .eyebrow::before{content:"";width:30px;height:2px;border-radius:2px;
+      background:linear-gradient(90deg,var(--cyan),var(--emerald));
+      box-shadow:0 0 12px rgba(42,228,247,.55);}
+  .caption h2{font-size:55px;line-height:1.12;font-weight:650;letter-spacing:-.015em;}
+  .caption p{margin-top:16px;font-size:26px;line-height:1.45;color:var(--muted);}
+
+  .chips{position:absolute;left:56px;top:1226px;display:flex;gap:9px;opacity:0;}
+  .chip{display:flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;
+      border:1px solid rgba(70,230,246,.42);background:rgba(9,22,30,.82);
+      box-shadow:0 0 26px rgba(42,228,247,.14), inset 0 1px 0 rgba(255,255,255,.06);
+      font-size:16px;color:#dcf6ff;white-space:nowrap;opacity:0;}
+  .chip svg{width:16px;height:16px;flex:none;filter:drop-shadow(0 0 6px rgba(49,227,154,.35));}
+
+  /* end card */
+  .endcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;padding:0 64px 30px;text-align:center;}
+  .endcard .medallion{width:112px;height:112px;border-radius:28px;margin-bottom:38px;opacity:0;}
+  .endcard .medallion span{font-size:60px;}
+  .endTitle{font-size:54px;font-weight:650;letter-spacing:-.02em;line-height:1.18;opacity:0;}
+  .endEn{font-size:17px;letter-spacing:.15em;color:#8ba2b6;text-transform:uppercase;margin-top:28px;opacity:0;}
+  .endChips{display:flex;gap:10px;margin-top:42px;opacity:0;}
+  .endChips .chip{opacity:1;font-size:15px;padding:10px 17px;}
+  .endLine{width:170px;height:2px;margin-top:36px;opacity:0;transform:scaleX(.2);
+      background:linear-gradient(90deg,transparent,var(--cyan),var(--emerald),transparent);
+      box-shadow:0 0 16px rgba(60,232,205,.5);}
+
+  /* chrome */
+  .progress{position:absolute;left:0;bottom:0;height:5px;width:0;
+      background:linear-gradient(90deg, rgba(42,228,247,.95), rgba(49,227,154,.95));
+      box-shadow:0 0 22px rgba(42,228,247,.7);}
+  .stamp{position:absolute;right:44px;bottom:44px;font-size:12px;letter-spacing:.26em;
+      color:rgba(160,180,196,.5);text-transform:uppercase;opacity:0;}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg"></div>
+  <div class="aur a1" id="aur1"></div>
+  <div class="aur a2" id="aur2"></div>
+  <div class="grid"></div>
+  <div class="sweep" id="sweep"></div>
+
+  <!-- HOOK + BRAND -->
+  <section class="scene" id="scene1">
+    <div class="glow" id="glow1"></div>
+    <div class="typ">
+      <div class="line" id="l1">Dağınık <em>saha verisi</em>.</div>
+      <div class="line" id="l2">Kaybolan <em>kurumsal bilgi</em>.</div>
+      <div class="line" id="l3">Kaçırılan <em>fırsatlar</em>.</div>
+    </div>
+    <div class="brandReveal" id="brand1">
+      <div class="medallion"><span>P</span></div>
+      <div class="brandName">Profesör</div>
+      <div class="brandSub">Kurumsal hafıza ve süreç yönetimi</div>
+    </div>
+  </section>
+
+  <!-- APP SCREENS -->
+  <section class="scene" id="sceneUI">
+    <div class="plates">
+      <div class="plate" data-plate="workorders"></div>
+      <div class="plate" data-plate="karne"></div>
+      <div class="plate" data-plate="ideas"></div>
+      <div class="plate" data-plate="chat"></div>
+      <div class="plate" data-plate="station"></div>
+      <div class="plate" data-plate="isg"></div>
+      <div class="plate" data-plate="tenders"></div>
+      <div class="plate" data-plate="health"></div>
+      <div class="fadeR" id="fadeR"></div>
+    </div>
+    <div class="scrim"></div>
+
+    <div class="topbar" id="topbar">
+      <div class="brandMini">
+        <div class="mark"><span>P</span></div>
+        <div class="nm">Profesör</div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <div class="caption" data-cap="workorders">
+      <div class="eyebrow">Üretim</div>
+      <h2>Gerçek zamanlı <em>izlenebilirlik</em></h2>
+      <p>Tekliften iş emrine, birim rotasından SAS'a; her adım kayıt altında.</p>
+    </div>
+    <div class="caption" data-cap="karne">
+      <div class="eyebrow">Kalite kapısı</div>
+      <h2>Seri bazında <em>kalite ve karantina</em></h2>
+      <p>Her ürün için yaşam döngüsü, ölçüm ve uygunsuzluk geçmişi.</p>
+    </div>
+    <div class="caption" data-cap="ideas">
+      <div class="eyebrow">İyileştirme</div>
+      <h2>Fikirler doğrudan <em>iş akışına</em></h2>
+      <p>Saha fikirleri sahiplenilir, önceliklendirilir ve kapanana kadar izlenir.</p>
+    </div>
+    <div class="caption" data-cap="chat">
+      <div class="eyebrow">Asistan</div>
+      <h2>Kurumsal hafızadan <em>yanıt</em></h2>
+      <p>Soru; ilgili prosedür, geçmiş kayıt ve kapanış dersleriyle eşleşir.</p>
+    </div>
+    <div class="caption" data-cap="station">
+      <div class="eyebrow">İş istasyonu</div>
+      <h2>Görev, eğitim ve <em>mikro atama</em></h2>
+      <p>Her çalışan ne yapacağını ve hangi eğitimi alacağını tek ekranda görür.</p>
+    </div>
+    <div class="caption" data-cap="isg">
+      <div class="eyebrow">İş sağlığı ve güvenliği</div>
+      <h2><em>Ramak kala</em>, otomatik risk</h2>
+      <p>Tehlike bildirimi otomatik skorlanır; matris ve kapanış takibi aynı panelde.</p>
+    </div>
+    <div class="caption" data-cap="tenders">
+      <div class="eyebrow">İhale tarayıcı</div>
+      <h2>Fırsatlar, <em>uygunluk analiziyle</em></h2>
+      <p>Açık ihale kaynakları tek listede; her ilan için uygunluk değerlendirmesi.</p>
+    </div>
+    <div class="caption" data-cap="health">
+      <div class="eyebrow">Yerel ve güvenli</div>
+      <h2>Otomatik yedek, <em>sıfır dışa sızıntı</em></h2>
+      <p>Sunucu, veritabanı ve yedek durumu tek bakışta; doğrulanmış arşivler.</p>
+    </div>
+
+    <div class="chips" id="shieldChips">
+      <div class="chip" data-chip="0"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.4-3 8.4-7 10-4-1.6-7-5.6-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>100% yerel ağ</div>
+      <div class="chip" data-chip="1"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Sıfır dışa sızıntı</div>
+      <div class="chip" data-chip="2"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>Otomatik yedekler</div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section class="scene" id="scene5">
+    <div class="endcard">
+      <div class="medallion"><span>P</span></div>
+      <div class="endTitle" id="endTitle">Açık kaynaklı endüstriyel zeka<br><em>ve operasyon çekirdeği.</em></div>
+      <div class="endEn" id="endEn">Open-Source Industrial Intelligence &amp; Operations Core</div>
+      <div class="endChips" id="endChips">
+        <div class="chip">MIT Lisansı</div>
+        <div class="chip">Kurumsal hafıza</div>
+        <div class="chip">Saha odaklı</div>
+      </div>
+      <div class="endLine" id="endLine"></div>
+    </div>
+  </section>
+
+  <div class="vignette"></div>
+  <div class="progress" id="progress"></div>
+  <div class="stamp" id="stamp">Profesör · 2026</div>
+</div>
+
+<script>
+const DUR = 45;
+const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+const smooth = (a,b,t)=>{ const x=clamp((t-a)/(b-a),0,1); return x*x*(3-2*x); };
+
+// x,y: crop origin inside the 1920x1080 capture; content is drawn at k× so the
+// readable band between the top scrim and the caption is filled edge to edge.
+// The chat column is wider than the band, so it gets its own lighter zoom.
+const SHOTS = [
+  {key:'workorders', start:7.6,  end:11.2, x:412, y:300, k:1.2},
+  {key:'karne',      start:11.2, end:14.8, x:424, y:40},
+  {key:'ideas',      start:14.8, end:18.4, x:430, y:150},
+  {key:'chat',       start:18.4, end:22.0, x:622, y:78, k:1.15},
+  {key:'station',    start:22.0, end:25.6, x:590, y:120},
+  {key:'isg',        start:25.6, end:29.2, x:412, y:280},
+  {key:'tenders',    start:29.2, end:32.8, x:412, y:100, k:1.25},
+  {key:'health',     start:32.8, end:36.4, x:412, y:30},
+];
+const SRC = {
+  workorders:'s2-workorders.png', karne:'s2-karne.png', ideas:'s2-ideas.png',
+  chat:'s3-chat.png', station:'s3-station.png', isg:'s3-isg.png',
+  tenders:'s4-tenders.png', health:'s4-health.png',
+};
+const K = 1.3, BAND = 200;
+
+const plateEls = {};
+document.querySelectorAll('[data-plate]').forEach(el=>plateEls[el.dataset.plate]=el);
+const capEls = {};
+document.querySelectorAll('[data-cap]').forEach(el=>capEls[el.dataset.cap]=el);
+const dotWrap = document.getElementById('dots');
+SHOTS.forEach(()=>{ const d=document.createElement('div'); d.className='dot'; dotWrap.appendChild(d); });
+const dotEls = Array.from(dotWrap.children);
+
+SHOTS.forEach(s=>{
+  const el = plateEls[s.key];
+  const k = s.k || K;
+  el.style.backgroundImage = `url(${SRC[s.key]})`;
+  el.style.backgroundSize = `${1920*k}px ${1080*k}px`;
+  el.style.backgroundPosition = `${(-s.x*k).toFixed(2)}px ${(BAND - s.y*k).toFixed(2)}px`;
+});
+
+function renderFrame(t){
+  // drifting halos
+  document.getElementById('aur1').style.transform =
+    `translate(${(Math.sin(t/9)*52).toFixed(1)}px, ${(Math.cos(t/11)*38).toFixed(1)}px)`;
+  document.getElementById('aur2').style.transform =
+    `translate(${(Math.cos(t/13)*58).toFixed(1)}px, ${(Math.sin(t/10)*42).toFixed(1)}px)`;
+
+  // envelopes
+  const s1 = smooth(0,0.3,t) * (1 - smooth(7.1,7.6,t));
+  const sUI = smooth(7.1,7.6,t) * (1 - smooth(36.0,36.4,t));
+  const s5 = smooth(36.4,37.0,t);
+  document.getElementById('scene1').style.opacity = s1.toFixed(3);
+  document.getElementById('sceneUI').style.opacity = sUI.toFixed(3);
+  document.getElementById('scene5').style.opacity = s5.toFixed(3);
+
+  // hook lines
+  const fadeBase = 1 - smooth(4.9,5.4,t);
+  [['l1',0.35],['l2',1.85],['l3',3.35]].forEach(([id,at])=>{
+    const el = document.getElementById(id);
+    const e = smooth(at, at+0.85, t);
+    el.style.opacity = (e*fadeBase).toFixed(3);
+    el.style.transform = `translateY(${((1-e)*34).toFixed(1)}px)`;
+    el.style.filter = `blur(${((1-e)*9).toFixed(1)}px)`;
+  });
+  document.getElementById('glow1').style.opacity =
+    (smooth(0.4,2.0,t) * (1 - smooth(4.9,5.4,t))).toFixed(3);
+
+  // brand
+  const bP = smooth(5.5,6.2,t);
+  const brand = document.getElementById('brand1');
+  brand.style.opacity = (bP * (1 - smooth(7.0,7.5,t))).toFixed(3);
+  brand.style.transform = `translateY(${((1-bP)*22).toFixed(1)}px)`;
+
+  // shots
+  let active = 0;
+  SHOTS.forEach((s,i)=>{
+    const el = plateEls[s.key];
+    const inP = smooth(s.start, s.start+0.6, t);
+    const outP = smooth(s.end-0.6, s.end, t);
+    const op = Math.min(inP, 1-outP);
+    el.style.opacity = op.toFixed(3);
+    if(op > 0.5) active = i;
+    const p = clamp((t - s.start)/(s.end - s.start), 0, 1);
+    el.style.transform =
+      `scale(${(1.0 + 0.035*p).toFixed(4)}) translateY(${((p-0.5)*-8).toFixed(2)}px)`;
+
+    const cap = capEls[s.key];
+    const cIn = smooth(s.start+0.25, s.start+0.85, t);
+    const cOut = smooth(s.end-0.55, s.end-0.05, t);
+    cap.style.opacity = Math.min(cIn, 1-cOut).toFixed(3);
+    cap.style.transform = `translateY(${((1-cIn)*22 - cOut*10).toFixed(1)}px)`;
+  });
+
+  // step dots
+  dotEls.forEach((d,i)=>{
+    const on = i === active;
+    d.style.width = on ? '20px' : '7px';
+    d.style.background = on
+      ? 'linear-gradient(90deg,#2ae4f7,#31e39a)'
+      : 'rgba(160,190,210,.26)';
+    d.style.boxShadow = on ? '0 0 12px rgba(42,228,247,.6)' : 'none';
+  });
+
+  // the right-edge fade hides cut columns; the chat crop fits them, so it lifts
+  const chatOp = parseFloat(plateEls.chat.style.opacity) || 0;
+  document.getElementById('fadeR').style.opacity = (1 - 0.9*chatOp).toFixed(3);
+
+  // chips (health shot)
+  const chipIn = smooth(33.2,33.8,t) * (1 - smooth(35.9,36.3,t));
+  document.getElementById('shieldChips').style.opacity = chipIn.toFixed(3);
+  document.querySelectorAll('[data-chip]').forEach((el,i)=>{
+    const e = smooth(33.2+i*0.22, 33.8+i*0.22, t);
+    el.style.opacity = (e*chipIn).toFixed(3);
+    el.style.transform = `translateY(${((1-e)*12).toFixed(1)}px)`;
+  });
+
+  // end card
+  const card = document.querySelector('#scene5 .medallion');
+  const cardIn = smooth(36.8,37.5,t);
+  card.style.opacity = cardIn.toFixed(3);
+  card.style.transform = `translateY(${((1-cardIn)*16).toFixed(1)}px) scale(${(0.95+0.05*cardIn).toFixed(3)})`;
+
+  const title = document.getElementById('endTitle');
+  const tIn = smooth(37.4,38.4,t);
+  title.style.opacity = tIn.toFixed(3);
+  title.style.transform = `translateY(${((1-tIn)*20).toFixed(1)}px)`;
+
+  const en = document.getElementById('endEn');
+  const eIn = smooth(38.7,39.7,t);
+  en.style.opacity = eIn.toFixed(3);
+  en.style.transform = `translateY(${((1-eIn)*14).toFixed(1)}px)`;
+
+  const chipsEnd = document.getElementById('endChips');
+  const chIn = smooth(39.5,40.5,t);
+  chipsEnd.style.opacity = chIn.toFixed(3);
+  chipsEnd.style.transform = `translateY(${((1-chIn)*14).toFixed(1)}px)`;
+
+  const line = document.getElementById('endLine');
+  const lIn = smooth(40.2,41.0,t);
+  line.style.opacity = lIn.toFixed(3);
+  line.style.transform = `scaleX(${(0.2 + 0.8*lIn).toFixed(3)})`;
+
+  // chrome
+  document.getElementById('progress').style.width = (clamp(t/DUR,0,1)*1080).toFixed(1)+'px';
+  document.getElementById('stamp').style.opacity = (smooth(41.4,42.4,t)*0.9).toFixed(3);
+  document.getElementById('sweep').style.transform =
+    `translateX(${((t/DUR)*1500).toFixed(0)}px) skewX(-12deg)`;
+}
+window.renderFrame = renderFrame;
+window.__ready = false;
+
+Promise.all(Object.values(SRC).map(src=>new Promise(res=>{
+  const im = new Image();
+  im.onload = ()=>res();
+  im.onerror = ()=>res();
+  im.src = src;
+}))).then(()=>{ window.__ready = true; renderFrame(0); });
+</script>
+</body>
+</html>
