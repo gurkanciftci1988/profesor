@@ -43,7 +43,7 @@ Tarayıcı (PWA)                 Yerel sunucu (Python stdlib)       Disk
 **Gereksinimler:** Python 3.9 veya üzeri ve güncel bir tarayıcı. Ek paket veya derleme adımı yoktur.
 
 ```bash
-git clone <depo-adresi> profesor
+git clone https://github.com/gurkanciftci1988/profesor.git profesor
 cd profesor
 cp .env.example .env      # isteğe bağlı: port, yollar, anahtarlar
 python3 server.py
